@@ -1,0 +1,1 @@
+docker run --rm -p 80:80 -v .:/usr/local/apache2/htdocs/ httpd:2.4
