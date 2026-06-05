@@ -1,14 +1,8 @@
 services:
-  apache:
-    image: httpd:2.4
-    ports:
-      - 80:80
-    volumes:
-      - .:/usr/local/apache2/htdocs/
   jekyll:
     image: jekyll/minimal:3.8
     command: jekyll serve --watch --force_polling --verbose
     ports:
-      - 4577:4000
+      - 80:4000
     volumes:
       - .:/srv/jekyll

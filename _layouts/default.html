@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8">
+<title>Page Title</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="">
+<style>
+</style>
+<script src=""></script>
+<body>
+<canvas id="myCanvas" width="600" height="600"></canvas>
+
+  <script>
+    const canvas = document.getElementById("myCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let x = 50;
+    let y = 200;
+    let speedX = 6;
+    let speedY = 8;
+    let radius = 40;
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      //ctx.fillStyle = "rgba(255,255,255,0)";
+      //ctx.fillRect(0, 0, canvas.width/2, canvas.height/2);
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      x += speedX;
+
+      if (x + radius > canvas.width || x - radius < 0) {
+        speedX = -speedX;
+      }
+
+      y += speedY;
+
+      if (y + radius > canvas.width || y - radius < 0) {
+        speedY = -speedY;
+      }
+
+
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+<div class="">
+ <h1>{{ page.title }}</h1>
+ <p>{{ page.bla }} This is a paragraph.</p>
+ <p>This is another boring paragraph.</p>
+ {{ content | markdownify }}
+</div>
+
+</body>
+</html>
